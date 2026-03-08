@@ -1,0 +1,136 @@
+{% extends 'hotel/base.html' %}
+{% load static %}
+
+{% block title %}About Us{% endblock %}
+{% block nav_about %}active{% endblock %}
+{% block meta_description %}Learn about Grand Azure Hotel's 25-year legacy of luxury hospitality. Our story, values, and
+commitment to extraordinary guest experiences.{% endblock %}
+
+{% block content %}
+<!-- Page Hero -->
+<section class="page-hero">
+    <div class="page-hero-content">
+        <span class="section-subtitle">Our Story</span>
+        <h1>About <span class="text-accent">Grand Azure</span></h1>
+        <p>A legacy of luxury, built on passion, excellence, and an unwavering commitment to our guests.</p>
+        <div class="breadcrumb">
+            <a href="{% url 'hotel:home' %}">Home</a> / <span>About</span>
+        </div>
+    </div>
+</section>
+
+<!-- Story Section -->
+<section class="section">
+    <div class="container">
+        <div class="about-story">
+            <div class="about-story-image animate-on-scroll">
+                <img src="{% static 'hotel/images/hero.png' %}" alt="Grand Azure Hotel">
+            </div>
+            <div class="about-story-content animate-on-scroll">
+                <span class="section-subtitle">Since 2001</span>
+                <h2>A Legacy of <span class="text-accent">Excellence</span></h2>
+                <p>Grand Azure Hotel was born from a vision to create a sanctuary where luxury meets warmth. Founded in
+                    2001 by the Kapoor family, our hotel has grown from a boutique establishment into one of the most
+                    prestigious addresses in the city.</p>
+                <p>Every detail in our hotel has been thoughtfully curated — from the hand-selected marble in our
+                    lobbies to the thread count of our Egyptian cotton linens. We believe luxury isn't just about
+                    opulence; it's about creating moments that stay with you forever.</p>
+                <p>Our team of over 300 dedicated professionals shares one mission: to make every guest feel not just
+                    welcome, but truly special. This commitment has earned us numerous accolades and, more importantly,
+                    the loyalty of guests from around the world.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="section section-dark">
+    <div class="container">
+        <div class="text-center">
+            <span class="section-subtitle">By The Numbers</span>
+            <h2>Our <span class="text-accent">Achievements</span></h2>
+        </div>
+        <div class="stats-grid" style="margin-top: var(--space-2xl);">
+            <div class="stat-item animate-on-scroll">
+                <div class="stat-number">25+</div>
+                <div class="stat-label">Years of Service</div>
+            </div>
+            <div class="stat-item animate-on-scroll">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">Happy Guests</div>
+            </div>
+            <div class="stat-item animate-on-scroll">
+                <div class="stat-number">150+</div>
+                <div class="stat-label">Luxury Rooms</div>
+            </div>
+            <div class="stat-item animate-on-scroll">
+                <div class="stat-number">15</div>
+                <div class="stat-label">Industry Awards</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Values -->
+<section class="section">
+    <div class="container">
+        <div class="text-center">
+            <span class="section-subtitle">What We Stand For</span>
+            <h2>Our <span class="text-accent">Core Values</span></h2>
+            <p class="section-description">These principles guide everything we do, from the way we design our spaces to
+                how we welcome each guest.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon">🌟</div>
+                <h3>Excellence</h3>
+                <p>We pursue perfection in every detail, from the quality of our linens to the precision of our service.
+                    Mediocrity is never an option.</p>
+            </div>
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon">💝</div>
+                <h3>Warmth</h3>
+                <p>True luxury is felt in the heart. We create genuine connections with our guests, making everyone feel
+                    like family.</p>
+            </div>
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon">🌿</div>
+                <h3>Sustainability</h3>
+                <p>We are committed to responsible luxury, implementing eco-friendly practices while maintaining the
+                    highest standards of comfort.</p>
+            </div>
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon">🎨</div>
+                <h3>Innovation</h3>
+                <p>We continuously evolve, embracing new ideas and technologies to enhance the guest experience while
+                    honoring timeless traditions.</p>
+            </div>
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon">🤝</div>
+                <h3>Integrity</h3>
+                <p>Trust is the foundation of our relationships. We operate with transparency, honesty, and respect in
+                    all interactions.</p>
+            </div>
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon">👑</div>
+                <h3>Heritage</h3>
+                <p>We honor our rich legacy while looking forward, blending timeless elegance with contemporary
+                    sophistication.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <span class="section-subtitle">Visit Us</span>
+            <h2>Experience the <span class="text-accent">Grand Azure</span> Difference</h2>
+            <p>We invite you to discover what makes our hotel truly special. Book your stay and become part of our
+                story.</p>
+            <a href="{% url 'hotel:booking' %}" class="btn btn-primary btn-lg">Book Your Stay →</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

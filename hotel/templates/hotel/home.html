@@ -1,0 +1,418 @@
+{% extends 'hotel/base.html' %}
+{% load static %}
+
+{% block title %}Welcome{% endblock %}
+{% block nav_home %}active{% endblock %}
+{% block meta_description %}Welcome to Grand Azure Hotel - Your luxury retreat in the heart of the city. Discover
+exquisite rooms, world-class dining, and rejuvenating spa experiences.{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero" id="hero">
+    <div class="hero-bg">
+        <img src="{% static 'hotel/images/hero.png' %}" alt="Grand Azure Hotel Exterior" fetchpriority="high">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div class="hero-badge">
+            <span>★★★★★</span>
+            <span>Luxury Hotel & Resort</span>
+        </div>
+        <h1>Experience <em>Timeless</em> Luxury</h1>
+        <p class="hero-description">
+            Immerse yourself in an oasis of elegance where every moment is curated for perfection.
+            Discover world-class hospitality that redefines luxury.
+        </p>
+        <div class="hero-buttons">
+            <a href="{% url 'hotel:rooms' %}" class="btn btn-primary btn-lg">Explore Rooms</a>
+            <a href="{% url 'hotel:booking' %}" class="btn btn-outline btn-lg"
+                style="border-color: white; color: white;">Book Your Stay</a>
+        </div>
+    </div>
+    <div class="hero-stats">
+        <div class="hero-stat">
+            <div class="hero-stat-number">150+</div>
+            <div class="hero-stat-label">Luxury Rooms</div>
+        </div>
+        <div class="hero-stat">
+            <div class="hero-stat-number">4.9</div>
+            <div class="hero-stat-label">Guest Rating</div>
+        </div>
+        <div class="hero-stat">
+            <div class="hero-stat-number">25+</div>
+            <div class="hero-stat-label">Years of Excellence</div>
+        </div>
+        <div class="hero-stat">
+            <div class="hero-stat-number">50K+</div>
+            <div class="hero-stat-label">Happy Guests</div>
+        </div>
+    </div>
+</section>
+
+{% if dashboard %}
+<!-- Admin Dashboard -->
+<section class="dashboard-section" id="dashboard">
+    <div class="container">
+        <div class="section-subtitle">Admin Overview</div>
+        <h2 class="section-title">Hotel <span class="text-accent">Management</span> Dashboard</h2>
+
+        <div class="dashboard-grid">
+            <div class="stat-card animate-on-scroll">
+                <span class="stat-card-title">Total Revenue</span>
+                <span class="stat-card-value">${{ dashboard.total_revenue|floatformat:2 }}</span>
+                <div class="stat-card-footer text-accent">↑ All time</div>
+            </div>
+            <div class="stat-card animate-on-scroll">
+                <span class="stat-card-title">Pending Bookings</span>
+                <span class="stat-card-value">{{ dashboard.pending_bookings }}</span>
+                <div class="stat-card-footer" style="color: #f57c00;">Requires Attention</div>
+            </div>
+            <div class="stat-card animate-on-scroll">
+                <span class="stat-card-title">Arrivals Today</span>
+                <span class="stat-card-value">{{ dashboard.checkins_today }}</span>
+                <div class="stat-card-footer">Guest check-ins</div>
+            </div>
+            <div class="stat-card animate-on-scroll">
+                <span class="stat-card-title">New Messages</span>
+                <span class="stat-card-value">{{ dashboard.unread_messages }}</span>
+                <div class="stat-card-footer">Unread inquiries</div>
+            </div>
+        </div>
+
+        <div class="dashboard-main">
+            <div class="dashboard-panel animate-on-scroll">
+                <div class="panel-title">
+                    Recent Bookings
+                    <a href="{% url 'admin:hotel_booking_changelist' %}" class="btn btn-sm btn-outline">View All</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>Guest</th>
+                                <th>Room</th>
+                                <th>Stay</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for booking in dashboard.recent_bookings %}
+                            <tr>
+                                <td>
+                                    <strong>{{ booking.guest_name }}</strong><br>
+                                    <small>{{ booking.guest_email }}</small>
+                                </td>
+                                <td>{{ booking.room_type.name }}</td>
+                                <td>
+                                    {{ booking.check_in|date:"M d" }} - {{ booking.check_out|date:"M d" }}
+                                </td>
+                                <td>
+                                    <span class="badge badge-{{ booking.status }}">{{ booking.status }}</span>
+                                </td>
+                                <td>
+                                    <div class="action-btns">
+                                        {% if booking.status != 'confirmed' %}
+                                        <a href="{% url 'hotel:update_booking_status' booking.id 'confirmed' %}"
+                                            class="action-btn" title="Confirm">✅</a>
+                                        {% endif %}
+                                        {% if booking.status != 'cancelled' %}
+                                        <a href="{% url 'hotel:update_booking_status' booking.id 'cancelled' %}"
+                                            class="action-btn" title="Cancel">❌</a>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" style="text-align: center;">No recent bookings found.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="dashboard-panel animate-on-scroll">
+                <div class="panel-title">
+                    Inquiries
+                    {% if dashboard.unread_messages > 0 %}
+                    <span class="badge badge-pending">{{ dashboard.unread_messages }} New</span>
+                    {% endif %}
+                </div>
+                <div class="messages-list">
+                    {% for msg in dashboard.recent_messages %}
+                    <div class="message-item">
+                        <div class="message-header">
+                            <span class="message-name">{{ msg.name }}</span>
+                            <span class="message-date">{{ msg.created_at|timesince }} ago</span>
+                        </div>
+                        <p class="message-preview">{{ msg.message|truncatechars:100 }}</p>
+                        {% if not msg.is_read %}
+                        <a href="{% url 'hotel:mark_message_read' msg.id %}"
+                            style="font-size: 0.75rem; color: var(--color-accent); font-weight: 600; text-transform: uppercase;">Mark
+                            as Read</a>
+                        {% endif %}
+                    </div>
+                    {% empty %}
+                    <p style="text-align: center; color: var(--color-gray-500); padding: 20px;">No messages received
+                        yet.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Featured Rooms -->
+<section class="section" id="featured-rooms">
+    <div class="container">
+        <div class="text-center">
+            <span class="section-subtitle">Accommodations</span>
+            <h2 class="section-title">Our Finest <span class="text-accent">Rooms & Suites</span></h2>
+            <p class="section-description">
+                Each room is a sanctuary of comfort, designed with meticulous attention to detail
+                and appointed with the finest furnishings.
+            </p>
+        </div>
+        <div class="rooms-grid">
+            {% for room in featured_rooms %}
+            <div class="room-card animate-on-scroll">
+                {% if room.image %}
+                <div class="room-card-image">
+                    <img src="{{ room.image.url }}" alt="{{ room.name }}" loading="lazy">
+                    {% if room.is_featured %}
+                    <div class="room-card-badge">Featured</div>
+                    {% endif %}
+                </div>
+                {% else %}
+                <div class="room-card-image">
+                    <img src="{% static 'hotel/images/room_deluxe.png' %}" alt="{{ room.name }}" loading="lazy">
+                    {% if room.is_featured %}
+                    <div class="room-card-badge">Featured</div>
+                    {% endif %}
+                </div>
+                {% endif %}
+                <div class="room-card-body">
+                    <h3 class="room-card-title">{{ room.name }}</h3>
+                    <p class="room-card-desc">{{ room.short_description|default:room.description|truncatewords:20 }}</p>
+                    <div class="room-card-meta">
+                        <div class="room-card-meta-item">👥 {{ room.capacity }} Guests</div>
+                        <div class="room-card-meta-item">📐 {{ room.size_sqft }} sq ft</div>
+                    </div>
+                    <div class="room-card-footer">
+                        <div class="room-card-price">
+                            ${{ room.price_per_night }} <span>/ night</span>
+                        </div>
+                        <a href="{% url 'hotel:room_detail' room.slug %}" class="btn btn-primary btn-sm">View
+                            Details</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <!-- Default rooms when database is empty -->
+            <div class="room-card animate-on-scroll">
+                <div class="room-card-image">
+                    <img src="{% static 'hotel/images/room_deluxe.png' %}" alt="Deluxe Room">
+                    <div class="room-card-badge">Popular</div>
+                </div>
+                <div class="room-card-body">
+                    <h3 class="room-card-title">Deluxe Room</h3>
+                    <p class="room-card-desc">Elegantly appointed with modern amenities and stunning city views from
+                        floor-to-ceiling windows.</p>
+                    <div class="room-card-meta">
+                        <div class="room-card-meta-item">👥 2 Guests</div>
+                        <div class="room-card-meta-item">📐 450 sq ft</div>
+                    </div>
+                    <div class="room-card-footer">
+                        <div class="room-card-price">$299 <span>/ night</span></div>
+                        <a href="{% url 'hotel:booking' %}" class="btn btn-primary btn-sm">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="room-card animate-on-scroll">
+                <div class="room-card-image">
+                    <img src="{% static 'hotel/images/room_suite.png' %}" alt="Executive Suite">
+                    <div class="room-card-badge">Best Value</div>
+                </div>
+                <div class="room-card-body">
+                    <h3 class="room-card-title">Executive Suite</h3>
+                    <p class="room-card-desc">Spacious suite featuring a separate living area, premium furnishings, and
+                        panoramic ocean views.</p>
+                    <div class="room-card-meta">
+                        <div class="room-card-meta-item">👥 3 Guests</div>
+                        <div class="room-card-meta-item">📐 750 sq ft</div>
+                    </div>
+                    <div class="room-card-footer">
+                        <div class="room-card-price">$549 <span>/ night</span></div>
+                        <a href="{% url 'hotel:booking' %}" class="btn btn-primary btn-sm">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="room-card animate-on-scroll">
+                <div class="room-card-image">
+                    <img src="{% static 'hotel/images/room_presidential.png' %}" alt="Presidential Suite">
+                    <div class="room-card-badge">Premium</div>
+                </div>
+                <div class="room-card-body">
+                    <h3 class="room-card-title">Presidential Suite</h3>
+                    <p class="room-card-desc">The ultimate in luxury. Private balcony, marble bathroom, and dedicated
+                        butler service await you.</p>
+                    <div class="room-card-meta">
+                        <div class="room-card-meta-item">👥 4 Guests</div>
+                        <div class="room-card-meta-item">📐 1200 sq ft</div>
+                    </div>
+                    <div class="room-card-footer">
+                        <div class="room-card-price">$999 <span>/ night</span></div>
+                        <a href="{% url 'hotel:booking' %}" class="btn btn-primary btn-sm">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center" style="margin-top: var(--space-3xl);">
+            <a href="{% url 'hotel:rooms' %}" class="btn btn-outline">View All Rooms →</a>
+        </div>
+    </div>
+</section>
+
+<!-- Amenities Section -->
+<section class="section section-dark" id="amenities">
+    <div class="container">
+        <div class="text-center">
+            <span class="section-subtitle">World-Class</span>
+            <h2 class="section-title">Hotel <span class="text-accent">Amenities</span></h2>
+            <p class="section-description" style="color: rgba(255,255,255,0.6);">
+                Every detail has been thoughtfully curated to ensure your stay is nothing short of extraordinary.
+            </p>
+        </div>
+        <div class="amenities-grid">
+            <div class="amenity-card animate-on-scroll">
+                <div class="amenity-icon">🍽️</div>
+                <h4>Fine Dining</h4>
+                <p>Three award-winning restaurants offering global cuisines prepared by Michelin-starred chefs.</p>
+            </div>
+            <div class="amenity-card animate-on-scroll">
+                <div class="amenity-icon">🧖</div>
+                <h4>Luxury Spa</h4>
+                <p>Full-service spa with signature treatments, sauna, steam rooms, and relaxation lounges.</p>
+            </div>
+            <div class="amenity-card animate-on-scroll">
+                <div class="amenity-icon">🏊</div>
+                <h4>Infinity Pool</h4>
+                <p>Rooftop infinity pool with panoramic views, poolside bar, and private cabanas.</p>
+            </div>
+            <div class="amenity-card animate-on-scroll">
+                <div class="amenity-icon">💪</div>
+                <h4>Fitness Center</h4>
+                <p>State-of-the-art gym with personal trainers, yoga studio, and 24/7 access.</p>
+            </div>
+            <div class="amenity-card animate-on-scroll">
+                <div class="amenity-icon">🚗</div>
+                <h4>Valet Parking</h4>
+                <p>Complimentary valet parking with luxury airport transfer service available.</p>
+            </div>
+            <div class="amenity-card animate-on-scroll">
+                <div class="amenity-icon">🛎️</div>
+                <h4>Concierge</h4>
+                <p>24/7 concierge service to arrange tours, reservations, and personalized experiences.</p>
+            </div>
+            <div class="amenity-card animate-on-scroll">
+                <div class="amenity-icon">📶</div>
+                <h4>High-Speed WiFi</h4>
+                <p>Complimentary high-speed internet throughout the hotel and business center.</p>
+            </div>
+            <div class="amenity-card animate-on-scroll">
+                <div class="amenity-icon">🎭</div>
+                <h4>Events & Meetings</h4>
+                <p>Versatile event spaces for conferences, weddings, and celebrations up to 500 guests.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section" id="testimonials">
+    <div class="container">
+        <div class="text-center">
+            <span class="section-subtitle">Guest Reviews</span>
+            <h2 class="section-title">What Our <span class="text-accent">Guests Say</span></h2>
+            <p class="section-description">
+                Don't just take our word for it — hear from guests who have experienced the Grand Azure difference.
+            </p>
+        </div>
+        <div class="testimonials-grid">
+            {% for testimonial in testimonials %}
+            <div class="testimonial-card animate-on-scroll">
+                <div class="testimonial-stars">
+                    {% for i in "12345" %}
+                    {% if forloop.counter <= testimonial.rating %}★{% else %}☆{% endif %} {% endfor %} </div>
+                        <div class="testimonial-quote">"</div>
+                        <p class="testimonial-text">{{ testimonial.review }}</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">{{ testimonial.guest_name|first }}</div>
+                            <div class="testimonial-info">
+                                <h5>{{ testimonial.guest_name }}</h5>
+                                <p>{{ testimonial.location }}</p>
+                            </div>
+                        </div>
+                </div>
+                {% empty %}
+                <div class="testimonial-card animate-on-scroll">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">An absolutely magical experience. The attention to detail, the warmth of
+                        the staff, and the stunning views made our anniversary truly unforgettable.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">S</div>
+                        <div class="testimonial-info">
+                            <h5>Sarah & James Mitchell</h5>
+                            <p>London, UK</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card animate-on-scroll">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">The Presidential Suite exceeded all expectations. The private balcony
+                        overlooking the ocean, the marble bathroom — pure bliss. Will definitely return!</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">R</div>
+                        <div class="testimonial-info">
+                            <h5>Rajesh Patel</h5>
+                            <p>Mumbai, India</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card animate-on-scroll">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">From the moment we arrived, we felt like royalty. The spa treatments
+                        were divine, and the restaurant served the best meal we've ever had. Simply outstanding.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">E</div>
+                        <div class="testimonial-info">
+                            <h5>Emma Thompson</h5>
+                            <p>New York, USA</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <span class="section-subtitle">Special Offer</span>
+            <h2>Book Early & Save <span class="text-accent">20%</span></h2>
+            <p>Reserve your luxury escape at least 30 days in advance and enjoy an exclusive 20% discount on your entire
+                stay. Limited availability.</p>
+            <a href="{% url 'hotel:booking' %}" class="btn btn-primary btn-lg">Reserve Now →</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,143 @@
+{% extends 'hotel/base.html' %}
+{% load static %}
+
+{% block title %}Spa & Wellness{% endblock %}
+{% block nav_spa %}active{% endblock %}
+{% block meta_description %}Rejuvenate at Grand Azure Hotel's luxury spa. Signature massages, facials, body treatments,
+and wellness programs in a serene environment.{% endblock %}
+
+{% block content %}
+<!-- Page Hero -->
+<section class="page-hero">
+    <div class="page-hero-content">
+        <span class="section-subtitle">Wellness</span>
+        <h1>Spa & <span class="text-accent">Wellness</span></h1>
+        <p>A sanctuary of serenity where ancient healing traditions meet modern wellness excellence.</p>
+        <div class="breadcrumb">
+            <a href="{% url 'hotel:home' %}">Home</a> / <span>Spa</span>
+        </div>
+    </div>
+</section>
+
+<!-- Spa Intro -->
+<section class="section">
+    <div class="container">
+        <div class="about-story">
+            <div class="about-story-image animate-on-scroll">
+                <img src="{% static 'hotel/images/spa.png' %}" alt="Grand Azure Spa">
+            </div>
+            <div class="about-story-content animate-on-scroll">
+                <span class="section-subtitle">Azure Spa</span>
+                <h2>Rejuvenate Your <span class="text-accent">Mind & Body</span></h2>
+                <p>Step into our world-class spa, where every treatment is designed to transport you to a state of
+                    complete relaxation and renewal. Our expert therapists combine time-honored healing traditions with
+                    cutting-edge wellness techniques.</p>
+                <p>Spanning over 8,000 square feet, our spa features private treatment rooms, a thermal suite with sauna
+                    and steam rooms, a vitality pool, and a tranquil relaxation lounge overlooking our zen garden.</p>
+                <a href="{% url 'hotel:contact' %}" class="btn btn-primary">Book a Treatment →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Spa Services -->
+<section class="section section-alt">
+    <div class="container">
+        <div class="text-center">
+            <span class="section-subtitle">Our Treatments</span>
+            <h2>Signature <span class="text-accent">Spa Services</span></h2>
+            <p class="section-description">Discover our curated menu of treatments, each designed to nurture your body
+                and revitalize your spirit.</p>
+        </div>
+        <div class="spa-services-grid">
+            <div class="spa-service-card animate-on-scroll">
+                <div class="spa-service-icon">💆</div>
+                <h4>Azure Signature Massage</h4>
+                <p>A bespoke full-body massage combining deep tissue techniques with aromatic essential oils for
+                    ultimate relaxation.</p>
+                <div class="spa-price">$180 <span>/ 90 min</span></div>
+            </div>
+            <div class="spa-service-card animate-on-scroll">
+                <div class="spa-service-icon">✨</div>
+                <h4>Diamond Facial</h4>
+                <p>Luxurious anti-aging facial using diamond-infused products that leaves your skin glowing and
+                    rejuvenated.</p>
+                <div class="spa-price">$220 <span>/ 75 min</span></div>
+            </div>
+            <div class="spa-service-card animate-on-scroll">
+                <div class="spa-service-icon">🌺</div>
+                <h4>Balinese Body Ritual</h4>
+                <p>Traditional Balinese body scrub, wrap, and massage — a complete journey of renewal inspired by
+                    ancient traditions.</p>
+                <div class="spa-price">$280 <span>/ 120 min</span></div>
+            </div>
+            <div class="spa-service-card animate-on-scroll">
+                <div class="spa-service-icon">💎</div>
+                <h4>Hot Stone Therapy</h4>
+                <p>Heated volcanic stones placed on key points of the body to melt away tension and promote deep
+                    relaxation.</p>
+                <div class="spa-price">$160 <span>/ 60 min</span></div>
+            </div>
+            <div class="spa-service-card animate-on-scroll">
+                <div class="spa-service-icon">🧘</div>
+                <h4>Yoga & Meditation</h4>
+                <p>Private yoga and meditation sessions with certified instructors in our serene rooftop yoga pavilion.
+                </p>
+                <div class="spa-price">$120 <span>/ 60 min</span></div>
+            </div>
+            <div class="spa-service-card animate-on-scroll">
+                <div class="spa-service-icon">🌿</div>
+                <h4>Ayurvedic Wellness</h4>
+                <p>Traditional Ayurvedic treatments tailored to your dosha, promoting balance and holistic well-being.
+                </p>
+                <div class="spa-price">$250 <span>/ 90 min</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Spa Features -->
+<section class="section section-dark">
+    <div class="container">
+        <div class="text-center">
+            <span class="section-subtitle">Facilities</span>
+            <h2>Spa <span class="text-accent">Facilities</span></h2>
+        </div>
+        <div class="amenities-grid" style="margin-top: var(--space-2xl);">
+            <div class="amenity-card animate-on-scroll">
+                <div class="amenity-icon">🧖</div>
+                <h4>Thermal Suite</h4>
+                <p>Finnish sauna, steam room, and experience showers for complete thermal relaxation.</p>
+            </div>
+            <div class="amenity-card animate-on-scroll">
+                <div class="amenity-icon">🏊</div>
+                <h4>Vitality Pool</h4>
+                <p>Heated hydrotherapy pool with massage jets and a relaxation area with loungers.</p>
+            </div>
+            <div class="amenity-card animate-on-scroll">
+                <div class="amenity-icon">🌸</div>
+                <h4>Zen Garden</h4>
+                <p>Tranquil outdoor garden with meditation spaces and herbal tea ceremony area.</p>
+            </div>
+            <div class="amenity-card animate-on-scroll">
+                <div class="amenity-icon">🛋️</div>
+                <h4>Relaxation Lounge</h4>
+                <p>Post-treatment sanctuary with water features, herbal teas, and healthy refreshments.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <span class="section-subtitle">Book Your Treatment</span>
+            <h2>Begin Your <span class="text-accent">Wellness Journey</span></h2>
+            <p>Let our expert therapists guide you to a state of complete relaxation and renewal. Book your spa
+                experience today.</p>
+            <a href="{% url 'hotel:contact' %}" class="btn btn-primary btn-lg">Book a Treatment →</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

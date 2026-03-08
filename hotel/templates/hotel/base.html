@@ -1,0 +1,203 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Grand Azure Hotel{% endblock %} | Luxury Hotel & Resort</title>
+    <meta name="description"
+        content="{% block meta_description %}Experience unparalleled luxury at Grand Azure Hotel. World-class rooms, fine dining, spa & wellness center. Book your dream stay today.{% endblock %}">
+    <link rel="stylesheet" href="{% static 'hotel/css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="{% url 'hotel:home' %}" class="navbar-logo">
+                <span class="logo-icon">✦</span> Grand<span>Azure</span>
+            </a>
+            <div class="navbar-links" id="navLinks">
+                <a href="{% url 'hotel:home' %}" class="{% block nav_home %}{% endblock %}">Home</a>
+                <a href="{% url 'hotel:rooms' %}" class="{% block nav_rooms %}{% endblock %}">Rooms</a>
+                <a href="{% url 'hotel:dining' %}" class="{% block nav_dining %}{% endblock %}">Dining</a>
+                <a href="{% url 'hotel:spa' %}" class="{% block nav_spa %}{% endblock %}">Spa</a>
+                <a href="{% url 'hotel:about' %}" class="{% block nav_about %}{% endblock %}">About</a>
+                <a href="{% url 'hotel:contact' %}" class="{% block nav_contact %}{% endblock %}">Contact</a>
+                {% if user.is_authenticated %}
+                <div class="navbar-user" id="navbarUser">
+                    <button class="navbar-user-btn" onclick="toggleUserMenu()" id="userMenuBtn"
+                        style="background:transparent; border:none; padding:0; cursor:pointer;"><span
+                            class="navbar-avatar-circle">{{user.first_name|first|default:user.username|first}}</span></button>
+                    <div class="navbar-user-dropdown" id="userDropdown">
+                        <a href="{% url 'hotel:profile' %}" class="dropdown-item"
+                            style="font-weight: 600; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px;">
+                            <span style="color: #8e44ad;">👤</span> MY PROFILE
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        {% if user.is_staff %}
+                        <a href="{% url 'hotel:home' %}#dashboard" class="dropdown-item"
+                            style="font-weight: 600; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px;">
+                            <span style="color: #2980b9;">📊</span> DASHBOARD
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        {% endif %}
+                        <a href="{% url 'hotel:logout' %}" class="dropdown-item dropdown-item-danger"
+                            style="font-weight: 600; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px;">
+                            <span style="color: #e67e22;">🚪</span> LOGOUT
+                        </a>
+                    </div>
+                </div>
+                {% else %}
+                <a href="{% url 'hotel:login' %}" class="{% block nav_login %}{% endblock %}"
+                    style="display:flex;align-items:center;gap:4px;">
+                    <span style="font-size:1.1rem;">👤</span> Login
+                </a>
+                <a href="{% url 'hotel:signup' %}" class="navbar-book-btn"
+                    style="background:var(--color-accent)!important;">Sign Up</a>
+                {% endif %}
+                <a href="{% url 'hotel:booking' %}" class="navbar-book-btn">Book Now</a>
+            </div>
+            <div class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Messages -->
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class="message message-{{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>✦ Grand<span>Azure</span></h3>
+                    <p>Where luxury meets tranquility. Experience world-class hospitality in the heart of the city,
+                        surrounded by breathtaking views and timeless elegance.</p>
+                    <div class="footer-social">
+                        <a href="#" id="social-facebook" aria-label="Facebook">𝔽</a>
+                        <a href="#" id="social-instagram" aria-label="Instagram">📷</a>
+                        <a href="#" id="social-twitter" aria-label="Twitter">𝕏</a>
+                        <a href="#" id="social-linkedin" aria-label="LinkedIn">in</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="{% url 'hotel:rooms' %}">Our Rooms</a></li>
+                        <li><a href="{% url 'hotel:dining' %}">Fine Dining</a></li>
+                        <li><a href="{% url 'hotel:spa' %}">Spa & Wellness</a></li>
+                        <li><a href="{% url 'hotel:about' %}">About Us</a></li>
+                        <li><a href="{% url 'hotel:booking' %}">Book a Room</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li>📍 123 Azure Boulevard</li>
+                        <li> Mumbai, India 400001</li>
+                        <li>📞 +91 22 1234 5678</li>
+                        <li>✉️ info@grandazure.com</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Hours</h4>
+                    <ul>
+                        <li>Check-in: 2:00 PM</li>
+                        <li>Check-out: 11:00 AM</li>
+                        <li>Front Desk: 24/7</li>
+                        <li>Restaurant: 7AM - 11PM</li>
+                        <li>Spa: 9AM - 9PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Grand Azure Hotel. All rights reserved. | Crafted with ✦ excellence</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // User dropdown toggle
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            if (dropdown) {
+                dropdown.classList.toggle('show');
+            }
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const userBtn = document.getElementById('userMenuBtn');
+            const dropdown = document.getElementById('userDropdown');
+            if (dropdown && userBtn && !userBtn.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Auto-dismiss messages
+        setTimeout(() => {
+            document.querySelectorAll('.message').forEach(msg => {
+                msg.style.opacity = '0';
+                msg.style.transform = 'translateX(100%)';
+                setTimeout(() => msg.remove(), 300);
+            });
+        }, 5000);
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

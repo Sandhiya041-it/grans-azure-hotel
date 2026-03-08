@@ -1,0 +1,135 @@
+{% extends 'hotel/base.html' %}
+{% load static %}
+
+{% block title %}Fine Dining{% endblock %}
+{% block nav_dining %}active{% endblock %}
+{% block meta_description %}Discover exquisite dining at Grand Azure Hotel. Three award-winning restaurants offering
+global cuisines prepared by Michelin-starred chefs.{% endblock %}
+
+{% block content %}
+<!-- Page Hero -->
+<section class="page-hero">
+    <div class="page-hero-content">
+        <span class="section-subtitle">Culinary Excellence</span>
+        <h1>Fine <span class="text-accent">Dining</span></h1>
+        <p>A symphony of flavors crafted by world-renowned chefs, paired with impeccable service.</p>
+        <div class="breadcrumb">
+            <a href="{% url 'hotel:home' %}">Home</a> / <span>Dining</span>
+        </div>
+    </div>
+</section>
+
+<!-- Restaurant 1 -->
+<section class="section">
+    <div class="container">
+        <div class="dining-showcase">
+            <div class="dining-image animate-on-scroll">
+                <img src="{% static 'hotel/images/restaurant.png' %}" alt="Azura Restaurant">
+            </div>
+            <div class="dining-info animate-on-scroll">
+                <span class="section-subtitle">Signature Restaurant</span>
+                <h3>Azura — <span class="text-accent">Contemporary Fine Dining</span></h3>
+                <p>Our flagship restaurant offers a refined culinary experience with a menu that celebrates seasonal
+                    ingredients and innovative techniques. Chef Arjun Mehta's tasting menu has been acclaimed as one of
+                    the finest dining experiences in the city.</p>
+                <p>Enjoy exquisite dishes paired with wines from our curated cellar of over 500 labels, in an atmosphere
+                    of understated elegance.</p>
+                <div class="dining-details">
+                    <div class="dining-detail">
+                        <span class="dining-detail-icon">🕐</span>
+                        <span>7:00 PM — 11:00 PM</span>
+                    </div>
+                    <div class="dining-detail">
+                        <span class="dining-detail-icon">👔</span>
+                        <span>Smart Casual</span>
+                    </div>
+                    <div class="dining-detail">
+                        <span class="dining-detail-icon">🍷</span>
+                        <span>500+ Wine Labels</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Restaurant 2 -->
+<section class="section section-alt">
+    <div class="container">
+        <div class="dining-showcase reverse">
+            <div class="dining-image animate-on-scroll">
+                <img src="{% static 'hotel/images/restaurant.png' %}" alt="Sakura Restaurant">
+            </div>
+            <div class="dining-info animate-on-scroll">
+                <span class="section-subtitle">Japanese Cuisine</span>
+                <h3>Sakura — <span class="text-accent">Authentic Japanese</span></h3>
+                <p>Step into an oasis of calm where traditional Japanese culinary arts meet modern presentation. From
+                    fresh sushi and sashimi to expertly prepared teppanyaki, Sakura delivers an authentic taste of
+                    Japan.</p>
+                <p>Our master sushi chef, trained in Tokyo for over 15 years, brings unparalleled expertise to every
+                    plate.</p>
+                <div class="dining-details">
+                    <div class="dining-detail">
+                        <span class="dining-detail-icon">🕐</span>
+                        <span>12:00 PM — 10:30 PM</span>
+                    </div>
+                    <div class="dining-detail">
+                        <span class="dining-detail-icon">🍣</span>
+                        <span>Omakase Available</span>
+                    </div>
+                    <div class="dining-detail">
+                        <span class="dining-detail-icon">🍶</span>
+                        <span>Sake Selection</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Restaurant 3 -->
+<section class="section">
+    <div class="container">
+        <div class="dining-showcase">
+            <div class="dining-image animate-on-scroll">
+                <img src="{% static 'hotel/images/restaurant.png' %}" alt="The Terrace">
+            </div>
+            <div class="dining-info animate-on-scroll">
+                <span class="section-subtitle">Rooftop Dining</span>
+                <h3>The Terrace — <span class="text-accent">Sky-High Flavors</span></h3>
+                <p>Dine under the stars at our stunning rooftop restaurant. The Terrace offers a Mediterranean-inspired
+                    menu with breathtaking panoramic views of the city skyline.</p>
+                <p>Perfect for romantic evenings, celebrations, or simply unwinding with a handcrafted cocktail as the
+                    sun sets over the horizon.</p>
+                <div class="dining-details">
+                    <div class="dining-detail">
+                        <span class="dining-detail-icon">🕐</span>
+                        <span>5:00 PM — 12:00 AM</span>
+                    </div>
+                    <div class="dining-detail">
+                        <span class="dining-detail-icon">🌅</span>
+                        <span>Sunset Views</span>
+                    </div>
+                    <div class="dining-detail">
+                        <span class="dining-detail-icon">🍸</span>
+                        <span>Craft Cocktails</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <span class="section-subtitle">Reservations</span>
+            <h2>Reserve Your <span class="text-accent">Table</span></h2>
+            <p>Experience culinary excellence at its finest. Contact our concierge to reserve your table at any of our
+                restaurants.</p>
+            <a href="{% url 'hotel:contact' %}" class="btn btn-primary btn-lg">Make a Reservation →</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

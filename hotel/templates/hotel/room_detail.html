@@ -1,0 +1,77 @@
+{% extends 'hotel/base.html' %}
+{% load static %}
+
+{% block title %}{{ room.name }}{% endblock %}
+{% block nav_rooms %}active{% endblock %}
+{% block meta_description %}{{ room.name }} at Grand Azure Hotel - {{
+room.short_description|default:room.description|truncatewords:25 }}{% endblock %}
+
+{% block content %}
+<!-- Room Hero -->
+<section class="room-detail-hero">
+    {% if room.image %}
+    <img src="{{ room.image.url }}" alt="{{ room.name }}">
+    {% else %}
+    <img src="{% static 'hotel/images/room_deluxe.png' %}" alt="{{ room.name }}">
+    {% endif %}
+    <div class="room-detail-hero-overlay">
+        <div class="container">
+            <div class="room-detail-hero-content">
+                <div class="breadcrumb" style="justify-content: flex-start; margin-bottom: var(--space-md);">
+                    <a href="{% url 'hotel:home' %}">Home</a> / <a href="{% url 'hotel:rooms' %}">Rooms</a> / <span
+                        style="color: rgba(255,255,255,0.7);">{{ room.name }}</span>
+                </div>
+                <h1>{{ room.name }}</h1>
+                <div class="room-detail-hero-price">${{ room.price_per_night }} <span>/ night</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Room Details -->
+<section class="section">
+    <div class="container">
+        <div class="room-detail-content">
+            <div class="room-detail-description">
+                <h2>About This Room</h2>
+                <p>{{ room.description }}</p>
+
+                {% if room.amenities %}
+                <h3 style="margin-top: var(--space-2xl); margin-bottom: var(--space-lg);">Room Amenities</h3>
+                <div class="room-amenities-list">
+                    {% for amenity in room.get_amenities_list %}
+                    <div class="room-amenity-item">{{ amenity }}</div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="room-detail-sidebar">
+                <div class="room-booking-card">
+                    <h3>Book This Room</h3>
+                    <div class="room-specs">
+                        <div class="room-spec">
+                            <span class="room-spec-label">Guests</span>
+                            <span class="room-spec-value">{{ room.capacity }}</span>
+                        </div>
+                        <div class="room-spec">
+                            <span class="room-spec-label">Size</span>
+                            <span class="room-spec-value">{{ room.size_sqft }} ft²</span>
+                        </div>
+                        <div class="room-spec">
+                            <span class="room-spec-label">Price</span>
+                            <span class="room-spec-value">${{ room.price_per_night }}</span>
+                        </div>
+                        <div class="room-spec">
+                            <span class="room-spec-label">Type</span>
+                            <span class="room-spec-value">{{ room.name }}</span>
+                        </div>
+                    </div>
+                    <a href="{% url 'hotel:booking' %}?room={{ room.slug }}" class="btn btn-primary"
+                        style="width: 100%;">Reserve Now →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,119 @@
+{% extends 'hotel/base.html' %}
+{% load static %}
+
+{% block title %}Contact Us{% endblock %}
+{% block nav_contact %}active{% endblock %}
+{% block meta_description %}Get in touch with Grand Azure Hotel. Contact us for reservations, inquiries, or special
+arrangements. We're here to help 24/7.{% endblock %}
+
+{% block content %}
+<!-- Page Hero -->
+<section class="page-hero">
+    <div class="page-hero-content">
+        <span class="section-subtitle">Get In Touch</span>
+        <h1>Contact <span class="text-accent">Us</span></h1>
+        <p>We're here to help with reservations, inquiries, or any special arrangements for your stay.</p>
+        <div class="breadcrumb">
+            <a href="{% url 'hotel:home' %}">Home</a> / <span>Contact</span>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="section">
+    <div class="container">
+        <div class="contact-grid">
+            <!-- Contact Info -->
+            <div>
+                <span class="section-subtitle">Reach Out</span>
+                <h2 style="margin-bottom: var(--space-lg);">We'd Love to <span class="text-accent">Hear From You</span>
+                </h2>
+                <p
+                    style="color: var(--color-gray-500); margin-bottom: var(--space-2xl); font-size: 1.05rem; line-height: 1.8;">
+                    Whether you have a question about our rooms, dining options, spa services, or anything else,
+                    our team is ready to answer all your questions.
+                </p>
+
+                <div class="contact-info-cards">
+                    <div class="contact-info-card animate-on-scroll">
+                        <div class="contact-info-icon">📍</div>
+                        <div>
+                            <h4>Our Address</h4>
+                            <p>123 Azure Boulevard, Marine Drive<br>Mumbai, Maharashtra 400001, India</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card animate-on-scroll">
+                        <div class="contact-info-icon">📞</div>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+91 22 1234 5678<br>+91 22 8765 4321 (Reservations)</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card animate-on-scroll">
+                        <div class="contact-info-icon">✉️</div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@grandazure.com<br>reservations@grandazure.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card animate-on-scroll">
+                        <div class="contact-info-icon">🕐</div>
+                        <div>
+                            <h4>Hours</h4>
+                            <p>Front Desk: 24/7<br>Reservations: 8:00 AM - 10:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="form-container" style="max-width: 100%;">
+                <h3 style="margin-bottom: var(--space-xl);">Send Us a <span class="text-accent">Message</span></h3>
+                <form method="post" id="contact-form">
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label for="id_name">Full Name</label>
+                        {{ form.name }}
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="id_email">Email Address</label>
+                            {{ form.email }}
+                        </div>
+                        <div class="form-group">
+                            <label for="id_phone">Phone (Optional)</label>
+                            {{ form.phone }}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="id_subject">Subject</label>
+                        {{ form.subject }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="id_message">Message</label>
+                        {{ form.message }}
+                    </div>
+
+                    {% if form.errors %}
+                    <div
+                        style="background: #fff5f5; border: 1px solid var(--color-error); border-radius: var(--radius-md); padding: var(--space-lg); margin-bottom: var(--space-xl);">
+                        {% for field, errors in form.errors.items %}
+                        <p style="color: var(--color-error); font-size: 0.9rem;">• {{ field|title }}: {{ errors|join:",
+                            " }}</p>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;" id="submit-contact">
+                        Send Message →
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

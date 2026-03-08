@@ -1,0 +1,330 @@
+{% extends 'hotel/base.html' %}
+{% load static %}
+
+{% block title %}Sign Up{% endblock %}
+{% block meta_description %}Create your Grand Azure Hotel account. Join our exclusive membership for personalized
+experiences, faster bookings, and special offers.{% endblock %}
+
+{% block extra_css %}
+<style>
+    .auth-page {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 120px 20px 60px;
+        background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 50%, #0f3460 100%);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .auth-page::before {
+        content: '';
+        position: absolute;
+        top: -200px;
+        right: -200px;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(201, 169, 110, 0.1), transparent 70%);
+        border-radius: 50%;
+        animation: float 8s ease-in-out infinite;
+    }
+
+    .auth-page::after {
+        content: '';
+        position: absolute;
+        bottom: -200px;
+        left: -200px;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(201, 169, 110, 0.08), transparent 70%);
+        border-radius: 50%;
+        animation: float 10s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+
+        0%,
+        100% {
+            transform: translate(0, 0);
+        }
+
+        50% {
+            transform: translate(30px, -30px);
+        }
+    }
+
+    .auth-card {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 520px;
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(30px);
+        -webkit-backdrop-filter: blur(30px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: var(--radius-xl);
+        padding: 48px 40px;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        animation: fadeInUp 0.6s ease both;
+    }
+
+    .auth-header {
+        text-align: center;
+        margin-bottom: 36px;
+    }
+
+    .auth-logo {
+        font-family: var(--font-heading);
+        font-size: 1.6rem;
+        color: var(--color-white);
+        margin-bottom: 8px;
+    }
+
+    .auth-logo span {
+        color: var(--color-accent);
+    }
+
+    .auth-header h2 {
+        font-family: var(--font-heading);
+        color: var(--color-white);
+        font-size: 1.8rem;
+        margin-bottom: 8px;
+    }
+
+    .auth-header p {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.95rem;
+    }
+
+    .auth-card .form-group {
+        margin-bottom: 18px;
+    }
+
+    .auth-card .form-group label {
+        display: block;
+        font-family: var(--font-accent);
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 6px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+
+    .auth-card .form-input {
+        width: 100%;
+        padding: 14px 18px;
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        color: var(--color-white);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: var(--radius-md);
+        transition: all var(--transition-fast);
+        outline: none;
+    }
+
+    .auth-card .form-input:focus {
+        border-color: var(--color-accent);
+        background: rgba(255, 255, 255, 0.1);
+        box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.15);
+    }
+
+    .auth-card .form-input::placeholder {
+        color: rgba(255, 255, 255, 0.3);
+    }
+
+    .auth-btn {
+        width: 100%;
+        padding: 16px;
+        font-family: var(--font-accent);
+        font-size: 0.95rem;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        border: none;
+        border-radius: var(--radius-md);
+        cursor: pointer;
+        background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));
+        color: var(--color-white);
+        box-shadow: 0 4px 15px rgba(201, 169, 110, 0.3);
+        transition: all var(--transition-base);
+        margin-top: 8px;
+    }
+
+    .auth-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(201, 169, 110, 0.4);
+    }
+
+    .auth-footer {
+        text-align: center;
+        margin-top: 28px;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.9rem;
+    }
+
+    .auth-footer a {
+        color: var(--color-accent);
+        font-weight: 600;
+        transition: color var(--transition-fast);
+    }
+
+    .auth-footer a:hover {
+        color: var(--color-accent-light);
+    }
+
+    .auth-divider {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin: 24px 0;
+        color: rgba(255, 255, 255, 0.3);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .auth-errors {
+        background: rgba(193, 41, 46, 0.15);
+        border: 1px solid rgba(193, 41, 46, 0.3);
+        border-radius: var(--radius-md);
+        padding: 14px 18px;
+        margin-bottom: 20px;
+    }
+
+    .auth-errors p {
+        color: #ff8a8a;
+        font-size: 0.85rem;
+        margin-bottom: 4px;
+    }
+
+    .auth-errors p:last-child {
+        margin-bottom: 0;
+    }
+
+    .form-row-auth {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    .auth-perks {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 28px;
+    }
+
+    .auth-perk {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.82rem;
+        color: rgba(255, 255, 255, 0.5);
+    }
+
+    .auth-perk-icon {
+        font-size: 1rem;
+    }
+
+    .password-help {
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.35);
+        margin-top: 4px;
+        line-height: 1.4;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="auth-page">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="auth-logo">✦ Grand<span>Azure</span></div>
+            <h2>Create Your <span class="text-accent">Account</span></h2>
+            <p>Join Grand Azure for exclusive benefits and faster bookings</p>
+        </div>
+
+        <div class="auth-perks">
+            <div class="auth-perk">
+                <span class="auth-perk-icon">⚡</span> Faster checkout
+            </div>
+            <div class="auth-perk">
+                <span class="auth-perk-icon">🎁</span> Exclusive offers
+            </div>
+            <div class="auth-perk">
+                <span class="auth-perk-icon">📋</span> Booking history
+            </div>
+            <div class="auth-perk">
+                <span class="auth-perk-icon">⭐</span> Loyalty rewards
+            </div>
+        </div>
+
+        {% if form.errors %}
+        <div class="auth-errors">
+            {% for field, errors in form.errors.items %}
+            {% for error in errors %}
+            <p>{{ error }}</p>
+            {% endfor %}
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="post" id="signup-form">
+            {% csrf_token %}
+
+            <div class="form-row-auth">
+                <div class="form-group">
+                    <label for="id_first_name">First Name</label>
+                    {{ form.first_name }}
+                </div>
+                <div class="form-group">
+                    <label for="id_last_name">Last Name</label>
+                    {{ form.last_name }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="id_email">Email Address</label>
+                {{ form.email }}
+            </div>
+
+            <div class="form-group">
+                <label for="id_username">Username</label>
+                {{ form.username }}
+            </div>
+
+            <div class="form-group">
+                <label for="id_password1">Password</label>
+                {{ form.password1 }}
+                <p class="password-help">Must be at least 8 characters with a mix of letters and numbers</p>
+            </div>
+
+            <div class="form-group">
+                <label for="id_password2">Confirm Password</label>
+                {{ form.password2 }}
+            </div>
+
+            <button type="submit" class="auth-btn" id="signup-submit">
+                Create Account →
+            </button>
+        </form>
+
+        <div class="auth-divider">or</div>
+
+        <div class="auth-footer">
+            Already have an account? <a href="{% url 'hotel:login' %}">Sign In</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

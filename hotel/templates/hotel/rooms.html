@@ -1,0 +1,131 @@
+{% extends 'hotel/base.html' %}
+{% load static %}
+
+{% block title %}Our Rooms{% endblock %}
+{% block nav_rooms %}active{% endblock %}
+{% block meta_description %}Discover our collection of luxury rooms and suites at Grand Azure Hotel. From elegant deluxe
+rooms to the opulent Presidential Suite.{% endblock %}
+
+{% block content %}
+<!-- Page Hero -->
+<section class="page-hero">
+    <div class="page-hero-content">
+        <span class="section-subtitle">Accommodations</span>
+        <h1>Rooms & <span class="text-accent">Suites</span></h1>
+        <p>Each room is a masterpiece of design, comfort, and luxury — your private sanctuary awaits.</p>
+        <div class="breadcrumb">
+            <a href="{% url 'hotel:home' %}">Home</a> / <span>Rooms</span>
+        </div>
+    </div>
+</section>
+
+<!-- Rooms Grid -->
+<section class="section">
+    <div class="container">
+        <div class="rooms-grid">
+            {% for room in rooms %}
+            <div class="room-card animate-on-scroll">
+                {% if room.image %}
+                <div class="room-card-image">
+                    <img src="{{ room.image.url }}" alt="{{ room.name }}">
+                    {% if room.is_featured %}
+                    <div class="room-card-badge">Featured</div>
+                    {% endif %}
+                </div>
+                {% else %}
+                <div class="room-card-image">
+                    <img src="{% static 'hotel/images/room_deluxe.png' %}" alt="{{ room.name }}">
+                </div>
+                {% endif %}
+                <div class="room-card-body">
+                    <h3 class="room-card-title">{{ room.name }}</h3>
+                    <p class="room-card-desc">{{ room.short_description|default:room.description|truncatewords:25 }}</p>
+                    <div class="room-card-meta">
+                        <div class="room-card-meta-item">👥 {{ room.capacity }} Guests</div>
+                        <div class="room-card-meta-item">📐 {{ room.size_sqft }} sq ft</div>
+                    </div>
+                    <div class="room-card-footer">
+                        <div class="room-card-price">
+                            ${{ room.price_per_night }} <span>/ night</span>
+                        </div>
+                        <a href="{% url 'hotel:room_detail' room.slug %}" class="btn btn-primary btn-sm">View
+                            Details</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <!-- Default rooms -->
+            <div class="room-card animate-on-scroll">
+                <div class="room-card-image">
+                    <img src="{% static 'hotel/images/room_deluxe.png' %}" alt="Deluxe Room">
+                    <div class="room-card-badge">Popular</div>
+                </div>
+                <div class="room-card-body">
+                    <h3 class="room-card-title">Deluxe Room</h3>
+                    <p class="room-card-desc">Elegantly appointed with modern amenities, plush king-size bed, and
+                        stunning city views from floor-to-ceiling windows.</p>
+                    <div class="room-card-meta">
+                        <div class="room-card-meta-item">👥 2 Guests</div>
+                        <div class="room-card-meta-item">📐 450 sq ft</div>
+                    </div>
+                    <div class="room-card-footer">
+                        <div class="room-card-price">$299 <span>/ night</span></div>
+                        <a href="{% url 'hotel:booking' %}" class="btn btn-primary btn-sm">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="room-card animate-on-scroll">
+                <div class="room-card-image">
+                    <img src="{% static 'hotel/images/room_suite.png' %}" alt="Executive Suite">
+                    <div class="room-card-badge">Best Value</div>
+                </div>
+                <div class="room-card-body">
+                    <h3 class="room-card-title">Executive Suite</h3>
+                    <p class="room-card-desc">Spacious suite with separate living area, premium furnishings, panoramic
+                        ocean views, and exclusive lounge access.</p>
+                    <div class="room-card-meta">
+                        <div class="room-card-meta-item">👥 3 Guests</div>
+                        <div class="room-card-meta-item">📐 750 sq ft</div>
+                    </div>
+                    <div class="room-card-footer">
+                        <div class="room-card-price">$549 <span>/ night</span></div>
+                        <a href="{% url 'hotel:booking' %}" class="btn btn-primary btn-sm">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="room-card animate-on-scroll">
+                <div class="room-card-image">
+                    <img src="{% static 'hotel/images/room_presidential.png' %}" alt="Presidential Suite">
+                    <div class="room-card-badge">Premium</div>
+                </div>
+                <div class="room-card-body">
+                    <h3 class="room-card-title">Presidential Suite</h3>
+                    <p class="room-card-desc">The pinnacle of luxury. Private balcony with sunset views, marble
+                        bathroom, dedicated butler service, and more.</p>
+                    <div class="room-card-meta">
+                        <div class="room-card-meta-item">👥 4 Guests</div>
+                        <div class="room-card-meta-item">📐 1200 sq ft</div>
+                    </div>
+                    <div class="room-card-footer">
+                        <div class="room-card-price">$999 <span>/ night</span></div>
+                        <a href="{% url 'hotel:booking' %}" class="btn btn-primary btn-sm">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <span class="section-subtitle">Ready to Book?</span>
+            <h2>Reserve Your <span class="text-accent">Dream Room</span></h2>
+            <p>Experience unparalleled luxury and comfort. Book now and let us make your stay extraordinary.</p>
+            <a href="{% url 'hotel:booking' %}" class="btn btn-primary btn-lg">Book Now →</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

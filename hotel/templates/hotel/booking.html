@@ -1,0 +1,96 @@
+{% extends 'hotel/base.html' %}
+{% load static %}
+
+{% block title %}Book a Room{% endblock %}
+{% block nav_rooms %}active{% endblock %}
+{% block meta_description %}Book your luxury stay at Grand Azure Hotel. Easy online reservation for deluxe rooms,
+suites, and the prestigious Presidential Suite.{% endblock %}
+
+{% block content %}
+<!-- Page Hero -->
+<section class="page-hero">
+    <div class="page-hero-content">
+        <span class="section-subtitle">Reservations</span>
+        <h1>Book Your <span class="text-accent">Stay</span></h1>
+        <p>Complete the form below to reserve your luxury experience at Grand Azure Hotel.</p>
+        <div class="breadcrumb">
+            <a href="{% url 'hotel:home' %}">Home</a> / <span>Booking</span>
+        </div>
+    </div>
+</section>
+
+<!-- Booking Form -->
+<section class="section">
+    <div class="container">
+        <div class="form-container">
+            <div class="text-center" style="margin-bottom: var(--space-2xl);">
+                <h2>Reservation <span class="text-accent">Details</span></h2>
+                <p style="color: var(--color-gray-500); margin-top: var(--space-sm);">Fill in your details and we'll
+                    confirm your booking within 24 hours.</p>
+            </div>
+
+            <form method="post" id="booking-form">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="id_room_type">Room Type</label>
+                    {{ form.room_type }}
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="id_check_in">Check-in Date</label>
+                        {{ form.check_in }}
+                    </div>
+                    <div class="form-group">
+                        <label for="id_check_out">Check-out Date</label>
+                        {{ form.check_out }}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="id_guests">Number of Guests</label>
+                    {{ form.guests }}
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="id_guest_name">Full Name</label>
+                        {{ form.guest_name }}
+                    </div>
+                    <div class="form-group">
+                        <label for="id_guest_email">Email Address</label>
+                        {{ form.guest_email }}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="id_guest_phone">Phone Number</label>
+                    {{ form.guest_phone }}
+                </div>
+
+                <div class="form-group">
+                    <label for="id_special_requests">Special Requests (Optional)</label>
+                    {{ form.special_requests }}
+                </div>
+
+                {% if form.errors %}
+                <div
+                    style="background: #fff5f5; border: 1px solid var(--color-error); border-radius: var(--radius-md); padding: var(--space-lg); margin-bottom: var(--space-xl);">
+                    <p style="color: var(--color-error); font-weight: 600; margin-bottom: var(--space-sm);">Please
+                        correct the following errors:</p>
+                    {% for field, errors in form.errors.items %}
+                    <p style="color: var(--color-error); font-size: 0.9rem;">• {{ field|title }}: {{ errors|join:", " }}
+                    </p>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;" id="submit-booking">
+                    Confirm Reservation →
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
